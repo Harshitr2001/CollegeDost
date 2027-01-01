@@ -1,23 +1,24 @@
-const express = require('express');
-const app = express();
-const Connection = require("./database/db");
-const cors = require('cors');
-const bodyparser = require('body-parser');
-const morgan = require('morgan');
-app.use(morgan('dev'))
+import { createApp } from './src/app.js';
+import { config } from './src/config.js';
+import { connectDatabase, disconnectDatabase } from './src/database.js';
 
-require('dotenv').config();
-Connection();
+await connectDatabase();
 
-app.use(cors());
-app.use(express.json());
-app.use(bodyparser({extended:true}));
+const server = createApp().listen(config.port, error => {
+  if (error) throw error;
+  console.log(
+    `College Dost API listening on port ${config.port} (${config.env})`
+  );
+  console.log(`Uploads: ${config.storage.mode}, email: ${config.mail.mode}`);
+});
 
-app.use(require("./router/routes"));
+const shutdown = async () => {
+  await new Promise(resolve => {
+    server.close(resolve);
+    server.closeIdleConnections();
+  });
+  await disconnectDatabase();
+};
 
-
-const PORT = process.env.PORT || 4000;
-
-app.listen(PORT, () => {
-    console.log("Listening To The Server");
-})
+process.once('SIGINT', shutdown);
+process.once('SIGTERM', shutdown);
