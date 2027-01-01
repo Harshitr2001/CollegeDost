@@ -13,7 +13,7 @@ export const colleges = [
 ];
 
 export const users = {
-  kavya: { name: 'Kavya Menon', university: NIT, avatar: 8 },
+  kavya: { name: 'Kavya Menon', university: NIT, avatar: 6 },
   arjun: { name: 'Arjun Bhatt', university: NIT, avatar: 1 },
   farah: { name: 'Farah Siddiqui', university: NIT, avatar: 5 },
   dev: { name: 'Dev Chauhan', university: NIT, avatar: 4 },
